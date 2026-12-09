@@ -1,0 +1,25 @@
+LIBELLO — PANDUAN UPLOAD KE HOSTING (cPanel / sejenisnya)
+
+1. DATABASE
+   - cPanel > MySQL Databases: buat database baru + user, beri user "ALL PRIVILEGES" ke database itu.
+   - phpMyAdmin > pilih database tadi > Import > database/1_libello_database.sql
+   - (Opsional) Import database/2_trigger_opsional.sql. Kalau error, abaikan.
+
+2. UPLOAD
+   - Upload ISI folder public_html/ ke public_html hosting (atau subfolder).
+     Tips: zip-kan isi public_html lalu "Extract" lewat File Manager supaya cepat & file titik (.htaccess, .env.php) ikut.
+   - Pastikan file tersembunyi tampil (File Manager > Settings > Show Hidden Files).
+
+3. KONFIGURASI
+   - Edit public_html/.env.php: isi DB_NAME, DB_USER, DB_PASS sesuai langkah 1. DB_HOST biasanya 'localhost'.
+
+4. FOLDER UPLOAD
+   - uploads/ dan subfoldernya harus bisa ditulis (permission 755; kalau gagal upload gambar, coba 775).
+
+5. BUKA SITUS -> otomatis ke login.php
+
+6. KEAMANAN (WAJIB)
+   - Akun admin bawaan: admin / admin123 (di-hardcode di login.php). Segera ganti password-nya
+     di login.php, atau minta saya buatkan versi yang lebih aman.
+   - Akun demo lain (andi, siti, dst) memakai password contoh; hapus lewat menu Anggota jika tidak dipakai.
+   - Aktifkan SSL/HTTPS dari hosting.
